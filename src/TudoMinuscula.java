@@ -1,24 +1,10 @@
-public class TudoMinuscula {
+public class TudoMinuscula extends ProcessadorTexto {
 
-	public static String converterTextoEmMinusculo(String entrada) {
-		char[] caracteres = extrairCaracteres(entrada);
-		char[] caracateresAgoraMinusculos = converterCaracteresEmMinusculo(caracteres);
-		String resultado = juntarCaractaresAgoraMinusculo(caracateresAgoraMinusculos);
-		return resultado;
-	}
-
-	private static String juntarCaractaresAgoraMinusculo(char[] chars) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	private static char[] converterCaracteresEmMinusculo(char[] chars) {
-		// TODO Auto-generated method stub
-		return null;
-	}
-
-	private static char[] extrairCaracteres(String texto) {
-		// TODO Auto-generated method stub
-		return null;
+	// Antes: métodos static. Método static não pode ser sobrescrito,
+	// então o Template Method não funcionaria com eles.
+	@Override
+	protected char[] converterCaracteres(char[] chars) {
+		// TODO implementar conversão
+		return chars;
 	}
 }
