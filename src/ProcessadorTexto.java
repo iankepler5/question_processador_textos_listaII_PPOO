@@ -14,16 +14,20 @@ public abstract class ProcessadorTexto {
 		return juntarCaracteres(convertidos);
 	}
 
-	/** Etapa comum (implementada no próximo passo). */
+	/** Etapa comum: igual para todos os processadores. */
 	protected char[] extrairCaracteres(String texto) {
-		return null;
+		// Ajuste: texto nulo vira vetor vazio, evitando NullPointerException
+		if (texto == null) {
+			return new char[0];
+		}
+		return texto.toCharArray();
 	}
 
 	/** Etapa que varia: cada subclasse decide como converter. */
 	protected abstract char[] converterCaracteres(char[] chars);
 
-	/** Etapa comum (implementada no próximo passo). */
+	/** Etapa comum: igual para todos os processadores. */
 	protected String juntarCaracteres(char[] chars) {
-		return null;
+		return new String(chars);
 	}
 }
